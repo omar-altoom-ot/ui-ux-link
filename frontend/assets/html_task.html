@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>html tasks</title>
+  </head>
+  <body>
+        <h1>Application Form</h1>
+        <form method="get">
+            
+            <label for="firstName">First Name:</label>
+            <input type="text" name="first name" id="firstName"/>
+            
+            <label for="lastName">Last Name:</label>
+            <input type="text" name="first name" id="lastName"/>
+            <br /><br />
+            <label for="date">date:</label>
+            <input type="date" name="date" id="date"/>
+            
+            <label for="age">Age:</label>
+            <input type="number" name="age" id="age"/>
+            <br /><br />
+            <label for="gender">gender:</label>
+            <select name="gender" id="gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+            
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email"/>
+            <br /><br />
+            <label for="PositionsAvailable">Positions Available:</label>
+            <span id="PositionsAvailable">
+            <input type="radio" name="av_pos" id="junior" value="Junior developer"/>
+            <label for="junior">Junior developer</label>
+            <input type="radio" name="av_pos" id="Mid" value="Mid-Level developer"/>
+            <label for="Mid">Mid-Level developer</label>
+            <input type="radio" name="av_pos" id="senio" value="senio developer"/>
+            <label for="senio">senio developer</label>
+            </span>
+            <br /><br />
+            
+            <label for="lan">programming language:</label>
+            <span id="lan">
+                <input type="checkbox" name="prog-lang" id="java" value="java"/>
+                <label for="java">java</label>
+                
+                <input type="checkbox" name="prog-lang" id="javascript" value="javascript"/>
+                <label for="javascript">javascript</label>
+                
+                <input type="checkbox" name="prog-lang" id="python" value="python"/>
+                <label for="python">python</label>
+            </span>
+            <br /><br />
+            <input type="submit"> <input type="reset">
+        </form>
+        
+        <br/><br/>
+        
+        <h1>Rank in Descending order</h1>
+        <ol start="23" reversed>
+            <li>kapil</li>
+            <li>sachin</li>
+            <li>will</li>
+            <li>nikhil</li>
+            <li>Aakash</li>
+            <li>Steve</li>
+            <li>Rahul</li>
+            <li>Kane</li>
+            <li>Rohan</li>
+            <li>John</li>
+        </ol>
+        <br/><br/>
+        
+        <table>
+            <tr>
+                <td>        <ul>
+            <li>Main Category 1</li>
+            
+                <ul>
+                    <li>Subcategory 1.1</li>
+                    <li>Subcategory 1.2</li>
+                </ul>
+            
+            <li>Main Category 2</li>
+                <ul>
+                    <li>Subcategory 2.1</li>
+                    <li>Subcategory 2.2</li>
+                </ul>
+            
+        </ul></td>
+                <td>        <ul>
+            <li>web Development</li>
+            <ol>
+                <li>HTML</li>
+                <li>CSS</li>
+                <ul>
+                    <li>Flexbox</li>
+                    <li>Grid</li>
+                </ul>
+                <li>JavaScript</li>
+            </ol>
+        </ul></td>
+            </tr>
+        </table>
+
+
+        <br><br>
+        <table border="2">
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Height</th>
+            </tr>
+            <tr>
+                <td>Ahmed</td>
+                <td>20</td>
+                <td>173</td>
+            </tr>
+            <tr>
+                <td colspan="2" bgcolor="yellow">double col span</td>
+                <td>A</td>
+            </tr>
+            <tr>
+                <td rowspan="2">row span</td>
+                <td>B</td>
+                <td>C</td>
+            </tr>
+            <tr>
+                <td>f</td>
+                <td>c</td>
+            </tr>
+        </table>
+  </body>
+</html>
