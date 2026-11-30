@@ -1,0 +1,22 @@
+# install & configure
+composer install
+copy .env.example .env          # then set APP_KEY, DB, mail
+php artisan key:generate
+
+# database (non-destructive)
+php artisan migrate
+php artisan db:seed --class=DemoSeeder
+
+# verify
+php artisan view:cache
+php artisan route:list --except-vendor
+php artisan test
+
+# run
+php artisan serve
+Optional frontend toolchain (not required at runtime):
+npm install
+npm run build
+Demo credentials (password DemoShop2026!)
+- Customer: demo.customer@example.test
+- Admin: demo.admin@example.test

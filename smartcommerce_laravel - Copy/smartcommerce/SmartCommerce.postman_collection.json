@@ -1,0 +1,1395 @@
+{
+  "info": {
+    "name": "SmartCommerce Laravel",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "ابدأ بطلب GET /login لحفظ CSRF. املأ بيانات حساب تجريبي بالمتغيرات وسجّل الدخول. اترك الكوكيز وإعادة التوجيه مفعّلين. لتبديل الدور سجّل الخروج أولاً. غيّر adminPrefix إلى admin لتجربة المسار البديل. استخدم أرقام السجلات الموجودة في قاعدة الاختبار. طلبات الحذف والتعديل تؤثر على البيانات، فشغّل الطلب المطلوب منفرداً."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "adminPrefix",
+      "value": "api/admin"
+    },
+    {
+      "key": "email",
+      "value": "customer@example.com"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "adminEmail",
+      "value": "admin@example.com"
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
+    },
+    {
+      "key": "newPassword",
+      "value": ""
+    },
+    {
+      "key": "resetToken",
+      "value": ""
+    },
+    {
+      "key": "categorySlug",
+      "value": "groceries"
+    },
+    {
+      "key": "stripeSignature",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": "1"
+    },
+    {
+      "key": "productId",
+      "value": "1"
+    },
+    {
+      "key": "categoryId",
+      "value": "1"
+    },
+    {
+      "key": "customerId",
+      "value": "1"
+    },
+    {
+      "key": "reviewId",
+      "value": "1"
+    },
+    {
+      "key": "messageId",
+      "value": "1"
+    },
+    {
+      "key": "listId",
+      "value": "1"
+    },
+    {
+      "key": "cartItemId",
+      "value": "1"
+    },
+    {
+      "key": "wishlistItemId",
+      "value": "1"
+    },
+    {
+      "key": "csrfToken",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const token = pm.cookies.get('XSRF-TOKEN');",
+          "const match = pm.response.text().match(/name=[\"']_token[\"'][^>]*?value=[\"']([^\"']+)/i);",
+          "if (match) pm.collectionVariables.set('csrfToken', match[1]);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "GET /login",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/login",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/{{adminPrefix}}/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/{{adminPrefix}}/logout",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /orders",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/orders",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /orders/{order}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/orders/{{orderId}}",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /orders/{order}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/{{adminPrefix}}/orders/{{orderId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"preparing\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/products",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /products/create",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/products/create",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /products",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/{{adminPrefix}}/products",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Product\",\n  \"price\": 3.5,\n  \"stock\": 20,\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /products/{product}/edit",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/products/{{productId}}/edit",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /products/{product}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/{{adminPrefix}}/products/{{productId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 4,\n  \"stock\": 18,\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /products/{product}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/{{adminPrefix}}/products/{{productId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/categories",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /categories",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/{{adminPrefix}}/categories",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Category\",\n  \"description\": \"Sample category\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /categories/{category}/edit",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/categories/{{categoryId}}/edit",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /categories/{category}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/{{adminPrefix}}/categories/{{categoryId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Test Category\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /categories/{category}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/{{adminPrefix}}/categories/{{categoryId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /customers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/customers",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /customers/{customer}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/customers/{{customerId}}",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/reviews",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /reviews/{review}/toggle",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/{{adminPrefix}}/reviews/{{reviewId}}/toggle",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE /reviews/{review}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/{{adminPrefix}}/reviews/{{reviewId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /messages",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/messages",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /messages/{message}/toggle",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/{{adminPrefix}}/messages/{{messageId}}/toggle",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE /messages/{message}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/{{adminPrefix}}/messages/{{messageId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /settings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/settings",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /settings",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/{{adminPrefix}}/settings",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Store\",\n  \"email\": \"{{adminEmail}}\",\n  \"currency\": \"JOD\",\n  \"tax_rate\": 0,\n  \"delivery_fee\": 2,\n  \"free_delivery_threshold\": 50,\n  \"order_prefix\": \"TEST\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/notifications",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/{{adminPrefix}}/profile",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /profile",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/{{adminPrefix}}/profile",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Admin\",\n  \"email\": \"{{adminEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /profile/password",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/{{adminPrefix}}/profile/password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"{{adminPassword}}\",\n  \"password\": \"{{newPassword}}\",\n  \"password_confirmation\": \"{{newPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Storefront",
+      "item": [
+        {
+          "name": "GET /",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /stripe/webhook",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/stripe/webhook",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Stripe-Signature",
+                "value": "{{stripeSignature}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"evt_example\",\n  \"type\": \"example.event\",\n  \"data\": {\n    \"object\": {}\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "مثال للشكل فقط. يحتاج الطلب إلى توقيع Stripe صالح لنفس النص والتوقيت."
+          }
+        },
+        {
+          "name": "GET /browse",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/browse",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/categories",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /category/{category:slug}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/category/{{categorySlug}}",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /product/{id}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/product/{{productId}}",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /recommendations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/recommendations",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /smart-list",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/smart-list",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Ingredients for a vegetable soup\",\n  \"servings\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /results/{id?}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/results/{{listId}}",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /contact",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/contact",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /contact",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/contact",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Customer\",\n  \"email\": \"{{email}}\",\n  \"subject\": \"Test\",\n  \"message\": \"Testing the contact form.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /privacy",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/privacy",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /terms",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/terms",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /smart-lists/{list}/choose",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/smart-lists/{{listId}}/choose",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"id\": \"{{productId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cart and orders",
+      "item": [
+        {
+          "name": "POST /orders/{order}/pay",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/orders/{{orderId}}/pay",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /cart",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/cart",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /cart/add",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/cart/add",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": \"{{productId}}\",\n  \"quantity\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /cart/items/{id}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/cart/items/{{cartItemId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /cart/remove/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/cart/remove/{{cartItemId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE /cart",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/cart",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /checkout",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/checkout",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /checkout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/checkout",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"phone\": \"0700000000\",\n  \"first_name\": \"Test\",\n  \"last_name\": \"Customer\",\n  \"address\": \"Test Street 1\",\n  \"city\": \"Amman\",\n  \"payment_method\": \"cod\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /confirmation",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/confirmation",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /orders",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/orders",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /orders/{id}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/orders/{{orderId}}",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /orders/{order}/cancel",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/orders/{{orderId}}/cancel",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "GET /login",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/login",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /register",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/register",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Customer\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"password_confirmation\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /forgot-password",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/forgot-password",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /forgot-password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/forgot-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /reset-password/{token}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reset-password/{{resetToken}}",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /reset-password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/reset-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"token\": \"{{resetToken}}\",\n  \"password\": \"{{newPassword}}\",\n  \"password_confirmation\": \"{{newPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/logout",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "GET /dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dashboard",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/history",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /wishlist",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/wishlist",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /wishlist",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/wishlist",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": \"{{productId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /wishlist/{id}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/wishlist/{{wishlistItemId}}",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/profile",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /profile",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/profile",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Customer\",\n  \"email\": \"{{email}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /profile/password",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/profile/password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"{{password}}\",\n  \"password\": \"{{newPassword}}\",\n  \"password_confirmation\": \"{{newPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notifications",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /products/{product}/reviews",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/products/{{productId}}/reviews",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"body\": \"Fresh and good quality.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
